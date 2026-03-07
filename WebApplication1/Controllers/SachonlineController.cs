@@ -1,31 +1,30 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 using WebApplication1.Models;
-namespace TranPhamThanhTrung.SachOnline.Controllers
+namespace WebApplication1.Controllers
 {
     public class SachOnlineController : Controller
     {
 
-        SachOnlineEntities data = new SachOnlineEntities();
+        SachOnlineEntities _data = new SachOnlineEntities();
 
         private List<SACH> LaySachMoi(int count)
         {
-            return data.SACHes.OrderByDescending(a => a.NgayCapNhat).Take(count).ToList();
+            return _data.SACHes.OrderByDescending(a => a.NgayCapNhat).Take(count).ToList();
         }
 
         private List<SACH> LaySachBanNhieu(int count)
         {
             // Sort by SoLuongBan (Sold Number) descending and take the top 6
-            return data.SACHes.OrderByDescending(s => s.SoLuongBan).Take(count).ToList();
+            return _data.SACHes.OrderByDescending(s => s.SoLuongBan).Take(count).ToList();
         }
 
         public ActionResult ChuDePartial()
         {
-            var listChuDe = from cd in data.CHUDEs select cd;
+            var listChuDe = from cd in _data.CHUDEs select cd;
             return PartialView(listChuDe);
         }
 
@@ -48,7 +47,7 @@ namespace TranPhamThanhTrung.SachOnline.Controllers
 
         public ActionResult NhaXuatBanPartial()
         {
-            var listNhaXuatBan = from nxb in data.NHAXUATBANs select nxb;
+            var listNhaXuatBan = from nxb in _data.NHAXUATBANs select nxb;
             return PartialView(listNhaXuatBan);
         }
 
@@ -56,6 +55,30 @@ namespace TranPhamThanhTrung.SachOnline.Controllers
         {
             var sachBanNhieu = LaySachBanNhieu(6);
             return PartialView(sachBanNhieu);
+        }
+
+        public ActionResult SachTheoChuDe(int id)
+        {
+            var kq = (from s in _data.SACHes where s.MaCD == id select s).ToList();
+            return View(kq);
+        }
+        
+        public ActionResult SachTheoNhaXuatBan(int id)
+        {
+            var kq = (from s in _data.SACHes where s.MaNXB == id select s).ToList();
+            return View(kq);
+        }
+
+        public ActionResult ChiTietSach(int id)
+        {
+            var sach = from s in _data.SACHes where s.MaSach == id select s;
+            return View(sach.Single());
+        }
+
+        [HttpGet]
+        public ActionResult DangKy()
+        {
+            return View("~/Views/User/DangKy.cshtml");
         }
 
         public ActionResult FooterPartial()
