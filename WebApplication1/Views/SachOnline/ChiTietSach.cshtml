@@ -1,0 +1,109 @@
+@model WebApplication1.Models.SACH
+
+@{
+    ViewBag.Title = "Chi tiet";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<style>
+    .book-detail-wrap {
+        background: #f3f3f3;
+        border: 1px solid #d9d9d9;
+        border-radius: 4px;
+        padding: 0 0 20px;
+        margin-bottom: 20px;
+    }
+
+    .book-detail-head {
+        height: 42px;
+        background: linear-gradient(to bottom, #4c9be8 0%, #dce8f8 100%);
+        border-radius: 4px 4px 0 0;
+        margin-bottom: 14px;
+    }
+
+    .book-title {
+        text-align: center;
+        color: #d61f1f;
+        font-weight: 700;
+        line-height: 1.25;
+        margin: -34px 10px 14px;
+        text-transform: none;
+    }
+
+    .book-cover {
+        text-align: center;
+        margin: 6px 0 18px;
+    }
+
+    .book-cover img {
+        max-width: 240px;
+        width: 100%;
+        height: auto;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .book-desc {
+        line-height: 1.8;
+        color: #555;
+        margin: 0 28px;
+    }
+
+    .book-desc p {
+        margin: 0 0 6px;
+        text-indent: 26px;
+    }
+
+    .book-meta {
+        max-width: 430px;
+        margin: 14px 28px 0 auto;
+        text-align: right;
+        color: #333;
+    }
+
+    .book-meta .updated {
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .book-meta .price {
+        font-weight: 700;
+        margin-bottom: 14px;
+    }
+
+    .book-meta .price span {
+        color: #1447ff;
+        font-size: 2rem;
+    }
+
+    .book-meta .cart-btn {
+        display: inline-block;
+        font-weight: 600;
+        padding: 12px 28px;
+        border-radius: 6px;
+    }
+</style>
+
+<div class="book-detail-wrap">
+    <div class="book-detail-head"></div>
+
+    <h4 class="book-title">@Model.TenSach</h4>
+
+    <div class="book-cover">
+        <img src="@Url.Content("~/Images/" + Model.AnhBia)" alt="@Model.TenSach" />
+    </div>
+
+    <div class="book-desc">
+        @if (!String.IsNullOrWhiteSpace(Model.MoTa))
+        {
+            @Html.Raw("<p>" + Model.MoTa.Replace("\n", "</p><p>") + "</p>")
+        }
+    </div>
+
+    <div class="book-meta">
+        <div class="updated">Ngày cập nhật: @Html.FormatValue(Model.NgayCapNhat, "{0:dd/MM/yyyy}")</div>
+        <div class="price">Giá bán: <span>@Html.FormatValue(Model.GiaBan, "{0:#,##0}") VNĐ</span></div>
+        <a href="@Url.Action("AddToCart", "ShoppingCart", new { id = Model.MaSach })" class="btn btn-primary cart-btn" role="button">
+            <span class="glyphicon glyphicon-shopping-cart" aria-hidden="true"></span> Add to Cart
+        </a>
+    </div>
+</div>

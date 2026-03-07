@@ -1,0 +1,49 @@
+@{
+    ViewBag.Title = "Dang Nhap";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<div style="max-width: 900px; width: 100%; margin: 0 auto;">
+    <div class="panel panel-primary">
+        <div class="panel-heading text-center">
+            <h3 class="panel-title" style="font-size: 22px; font-weight: 700;">ĐĂNG NHẬP</h3>
+        </div>
+        <div class="panel-body">
+            @if (!String.IsNullOrWhiteSpace(Convert.ToString(ViewBag.ThongBao)))
+            {
+                <div class="alert alert-danger text-center" role="alert">
+                    @ViewBag.ThongBao
+                </div>
+            }
+
+            @using (Html.BeginForm("DangNhap", "User", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+            {
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="form-group">
+                    <label class="col-sm-3 control-label" for="TenDN">Tên đăng nhập</label>
+                    <div class="col-sm-9">
+                        @Html.TextBox("TenDN", null, new { @class = "form-control", placeholder = "Nhập tên đăng nhập" })
+                        <span class="help-block text-danger">@ViewData["Err1"]</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-3 control-label" for="MatKhau">Mật khẩu</label>
+                    <div class="col-sm-9">
+                        @Html.Password("MatKhau", null, new { @class = "form-control", placeholder = "Nhập mật khẩu" })
+                        <span class="help-block text-danger">@ViewBag.Err2</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-offset-3 col-sm-9">
+                        <button type="submit" class="btn btn-primary">
+                            <span class="glyphicon glyphicon-log-in"></span> Đăng nhập
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
